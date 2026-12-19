@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Güneş Haber - İletişimin Aydınlık Yüzü</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #0b1f3a;
+      --navy-2: #193861;
+      --gold: #f59e0b;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 14px; }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, 0.18);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--gold); letter-spacing: 0.4px; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: #cbd5e1; }
+    .editor-badge { font-size: 13px; color: #e2e8f0; }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    nav button {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--navy-2);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav button.active { background: var(--gold); color: var(--navy); }
+    .ticker {
+      background: #111827;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .ticker .tag {
+      background: #dc2626;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .ticker-track { flex: 1; min-width: 0; overflow: hidden; }
+    .ticker-text { display: inline-block; white-space: nowrap; padding-left: 100%; animation: kayan 24s linear infinite; }
+    @keyframes kayan {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200%); }
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .filters button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .filters button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .thumb {
+      position: relative;
+      height: 196px;
+      background: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .date { font-size: 12px; color: var(--muted); }
+    .body h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+    .body p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .read-more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--navy-2); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0 32px;
+      display: none;
+    }
+    .panel.active { display: block; }
+    .panel ul { padding-left: 18px; line-height: 1.9; }
+    .panel a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
+    .panel a:hover { text-decoration: underline; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 16px;
+    }
+    .modal-bar {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 3;
+    }
+    .modal-bar button {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-content { padding: 18px; }
+    .modal-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin: 12px 0 6px; display: none; }
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 13px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <h1>GÜNEŞ HABER</h1>
+          <p>İletişimin Aydınlık Yüzü • İnternet Haberciliği Projesi</p>
+        </div>
+        <div class="editor-badge">Sorumlu: <strong>İsmail Güneş</strong></div>
+      </div>
+      <nav aria-label="Ana menü">
+        <button type="button" class="active" onclick="showTab('home', this)">Ana Sayfa</button>
+        <button type="button" onclick="showTab('archive', this)">Arşiv</button>
+        <button type="button" onclick="showTab('special', this)">Özel Dosya</button>
+        <button type="button" onclick="showTab('imprint', this)">Künye</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker" role="region" aria-label="Son dakika akışı">
+    <span class="tag">SON DAKİKA</span>
+    <div class="ticker-track">
+      <span class="ticker-text">İnönü Üniversitesi Kısa Film Festivali söyleşileri, belgesel oturumları ve ödül töreni Güneş Haber arşivinde. • İletişim: ismailgunes20008@gmail.com</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="homeSection">
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="newsGrid"></div>
+    </div>
+
+    <section class="panel" id="archive">
+      <h2>Haber Arşivi</h2>
+      <ul id="archiveList"></ul>
+    </section>
+
+    <section class="panel" id="special">
+      <h2>Özel Dosya / Röportaj</h2>
+      <p>Özel haber ve mülakat dosyası hazırlık aşamasındadır; tamamlandığında bu bölümde yayımlanacaktır.</p>
+    </section>
+
+    <section class="panel" id="imprint">
+      <h2>Künye</h2>
+      <p><strong>Yayın Adı:</strong> Güneş Haber</p>
+      <p><strong>Sorumlu Yazı İşleri Müdürü:</strong> İsmail Güneş</p>
+      <p><strong>Muhabir / Editör Ekibi:</strong> Cuma Güneş, Berat Güneş</p>
+      <p><strong>İletişim:</strong> <a href="mailto:ismailgunes20008@gmail.com">ismailgunes20008@gmail.com</a></p>
+      <p><strong>Yayın Politikası:</strong> Kampüs ve kültür-sanat odaklı, kaynaklı ve doğrulanmış internet haberciliği.</p>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <strong id="mCat">Haber</strong>
+        <button type="button" onclick="closeModal()">Kapat ✕</button>
+      </div>
+      <div class="modal-content">
+        <h2 id="mTitle" style="margin:0 0 6px;"></h2>
+        <div class="date" id="mDate"></div>
+        <img id="mImg" class="modal-img" alt="" />
+        <p id="mCaption" style="font-style:italic;color:#475569;font-size:13px;margin:4px 0 12px;"></p>
+        <p id="mSpot" style="font-weight:600;border-left:4px solid var(--gold);padding-left:10px;line-height:1.55;"></p>
+        <p id="mBody" style="line-height:1.75;"></p>
+        <p style="font-size:13px;color:#475569;"><strong>Kaynak:</strong> <span id="mSource"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Güneş Haber • Sorumlu: İsmail Güneş • Ekip: Cuma Güneş, Berat Güneş • ismailgunes20008@gmail.com
+  </footer>
+
+  <script>
+    const NEWS = [
+      {
+        id: 1,
+        cat: "Kültür-Sanat",
+        date: "2 Aralık 2026",
+        img: "01-tufan-simsekcan.jpg",
+        title: "İnönü Üniversitesi’nde “KAFE” Kısa Film Gösterimi ve Söyleşisi Yapıldı",
+        spot: "Festival kapsamında düzenlenen etkinlikte kısa film üretim süreci ele alındı.",
+        body: "İnönü Üniversitesi İletişim Fakültesi Konferans Salonu’nda gerçekleştirilen söyleşide Tufan Şimşekcan, film geliştirme, çekim ve kurgu aşamalarını öğrencilerle paylaştı.",
+        caption: "KAFE kısa film gösterimi ve söyleşisinden kare.",
+        source: "İnönü Üniversitesi İletişim Fakültesi Festival Programı"
+      },
+      {
+        id: 2,
+        cat: "Yaşam",
+        date: "14 Kasım 2025",
+        img: "02-sedat-benek.jpg",
+        title: "Prof. Dr. Sedat Benek ile Sinema ve Anlatı Üzerine Söyleşi",
+        spot: "Akademik perspektifle sinema dili ve izleyici ilişkisi değerlendirildi.",
+        body: "Prof. Dr. Sedat Benek’in katılımıyla gerçekleşen oturumda bağımsız sinemanın olanakları ve güncel estetik yönelimler tartışıldı.",
+        caption: "Söyleşi oturumundan görünüm.",
+        source: "Güneş Haber Kampüs Masası"
+      },
+      {
+        id: 3,
+        cat: "Festival Programı",
+        date: "3 Aralık 2026",
+        img: "03-andreas-treske.jpg",
+        title: "Andreas Treske ile Belgesel Sinema ve Uluslararası Deneyimler",
+        spot: "Uluslararası festival ağları ve belgesel üretimi masaya yatırıldı.",
+        body: "Andreas Treske, farklı ülkelerde belgesel üretim pratiklerini ve ortak yapım süreçlerini katılımcılarla aktardı.",
+        caption: "Andreas Treske söyleşisinden kare.",
+        source: "Festival Basın Notları"
+      },
+      {
+        id: 4,
+        cat: "Festival Programı",
+        date: "3 Aralık 2026",
+        img: "04-michael-schauste.jpg",
+        title: "Michael Schauste Katılımıyla Alternatif Gösterim Alanları Konuşuldu",
+        spot: "Kamusal alan gösterimleri ve izleyiciye erişim modelleri incelendi.",
+        body: "Michael Schauste, alternatif gösterim mekânlarının kültürel yaşama katkısını örneklerle anlattı.",
+        caption: "Oturum ve sunum ekranından görüntü.",
+        source: "Festival Program Arşivi"
+      },
+      {
+        id: 5,
+        cat: "Ödül Töreni",
+        date: "5 Aralık 2026",
+        img: "05-kapanis-odul-toreni.jpg",
+        title: "Kapanış ve Ödül Töreniyle Festival Sona Erdi",
+        spot: "Yarışma filmlerine ödülleri takdim edildi ve kapanış konuşmaları yapıldı.",
+        body: "Festivalin kapanış gecesinde dereceye giren yapımlar açıklandı; katılımcılar ve jüri üyeleri hatıra fotoğrafında buluştu.",
+        caption: "Kapanış ve ödül töreninden kare.",
+        source: "Güneş Haber Festival Ekibi"
+      }
+    ];
+
+    const CATS = ["Tümü", ...new Set(NEWS.map((n) => n.cat))];
+    let activeCat = "Tümü";
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = CATS.map(
+        (c) => `<button type="button" class="${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderFilters();
+      renderNews();
+    }
+
+    function renderNews() {
+      const list = activeCat === "Tümü" ? NEWS : NEWS.filter((n) => n.cat === activeCat);
+      document.getElementById("newsGrid").innerHTML = list.map((n) => `
+        <article class="card" onclick="openModal(${n.id})">
+          <div class="thumb">
+            <span class="cat">${n.cat}</span>
+            <img src="${n.img}" alt="${n.title}" onerror="this.remove()" />
+            <span>${n.img}</span>
+          </div>
+          <div class="body">
+            <div class="date">${n.date}</div>
+            <h2>${n.title}</h2>
+            <p>${n.spot}</p>
+            <span class="read-more">Devamını Oku →</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderArchive() {
+      document.getElementById("archiveList").innerHTML = NEWS.map(
+        (n) => `<li><a href="#" onclick="event.preventDefault();openModal(${n.id})">${n.date} — ${n.title}</a></li>`
+      ).join("");
+    }
+
+    function openModal(id) {
+      const n = NEWS.find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById("mCat").textContent = n.cat;
+      document.getElementById("mTitle").textContent = n.title;
+      document.getElementById("mDate").textContent = n.date;
+      document.getElementById("mCaption").textContent = "Fotoğraf altı: " + n.caption;
+      document.getElementById("mSpot").textContent = n.spot;
+      document.getElementById("mBody").textContent = n.body;
+      document.getElementById("mSource").textContent = n.source;
+      const img = document.getElementById("mImg");
+      img.src = n.img;
+      img.style.display = "block";
+      img.onerror = () => { img.style.display = "none"; };
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("homeSection").style.display = tab === "home" ? "block" : "none";
+      ["archive", "special", "imprint"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === tab);
+      });
+    }
+
+    renderFilters();
+    renderNews();
+    renderArchive();
+  </script>
+</body>
+</html>
