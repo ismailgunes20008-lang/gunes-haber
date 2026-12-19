@@ -154,8 +154,8 @@
     }
     .panel.active { display: block; }
     .panel ul { padding-left: 18px; line-height: 1.9; }
-    .panel a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
-    .panel a:hover { text-decoration: underline; }
+    .panel a, .modal-content a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
+    .panel a:hover, .modal-content a:hover { text-decoration: underline; }
     .modal {
       position: fixed;
       inset: 0;
@@ -255,6 +255,7 @@
       <p><strong>Yayın Adı:</strong> Güneş Haber</p>
       <p><strong>Sorumlu Yazı İşleri Müdürü:</strong> İsmail Güneş</p>
       <p><strong>Muhabir / Editör Ekibi:</strong> Cuma Güneş, Berat Güneş</p>
+      <p><strong>Adres:</strong> İnönü Üniversitesi İletişim Fakültesi, Merkez Kampüs / Malatya</p>
       <p><strong>İletişim:</strong> <a href="mailto:ismailgunes20008@gmail.com">ismailgunes20008@gmail.com</a></p>
       <p><strong>Yayın Politikası:</strong> Kampüs ve kültür-sanat odaklı, kaynaklı ve doğrulanmış internet haberciliği.</p>
     </section>
@@ -272,8 +273,9 @@
         <img id="mImg" class="modal-img" alt="" />
         <p id="mCaption" style="font-style:italic;color:#475569;font-size:13px;margin:4px 0 12px;"></p>
         <p id="mSpot" style="font-weight:600;border-left:4px solid var(--gold);padding-left:10px;line-height:1.55;"></p>
-        <p id="mBody" style="line-height:1.75;"></p>
+        <p id="mBody" style="line-height:1.8;white-space:pre-line;"></p>
         <p style="font-size:13px;color:#475569;"><strong>Kaynak:</strong> <span id="mSource"></span></p>
+        <p id="mLinkWrap" style="font-size:13px;margin-top:8px;"></p>
       </div>
     </div>
   </div>
@@ -290,54 +292,64 @@
         date: "2 Aralık 2026",
         img: "IMG_20261219_151633.jpg",
         title: "İnönü Üniversitesi’nde “KAFE” Kısa Film Gösterimi ve Söyleşisi Yapıldı",
-        spot: "Festival kapsamında düzenlenen etkinlikte kısa film üretim süreci ele alındı.",
-        body: "İnönü Üniversitesi İletişim Fakültesi Konferans Salonu’nda gerçekleştirilen söyleşide Tufan Şimşekcan, film geliştirme, çekim ve kurgu aşamalarını öğrencilerle paylaştı.",
+        spot: "Festival kapsamında düzenlenen etkinlikte kısa film üretim süreci, bağımsız sinemanın olanakları ve öğrenci projeleri ele alındı.",
+        body: "İnönü Üniversitesi İletişim Fakültesi Konferans Salonu’nda gerçekleştirilen “KAFE” kısa film gösterimi ve söyleşisi, akademisyenleri, öğrencileri ve sinema meraklılarını bir araya getirdi. Etkinlikte konuk olan Tufan Şimşekcan, filmin ortaya çıkış fikrinden senaryo gelişimine uzanan süreci ayrıntılı biçimde anlattı.\n\nSöyleşi boyunca düşük bütçeli üretimlerde planlamanın önemi, mekân seçimi, oyuncu yönetimi ve kurgu masasında verilen kararlar somut örneklerle değerlendirildi. Şimşekcan, kısa film yapımcılarının hikâye anlatımında netlik ararken teknik kısıtları birer yaratıcı araca dönüştürebileceğini vurguladı.\n\nGösterim sonrası düzenlenen soru-cevap bölümünde iletişim fakültesi öğrencileri üretim aşamasında karşılaştıkları sorunları doğrudan yöneltme fırsatı buldu. Etkinlik, kampüs içinde kolektif sinema kültürünü güçlendiren verimli bir buluşma olarak tamamlandı.",
         caption: "KAFE kısa film gösterimi ve söyleşisinden kare.",
-        source: "İnönü Üniversitesi İletişim Fakültesi Festival Programı"
+        source: "İnönü Üniversitesi İletişim Fakültesi Festival Programı",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Resmî Sitesi"
       },
       {
         id: 2,
         cat: "Yaşam",
-        date: "14 Kasım 2025",
+        date: "2 Aralık 2026",
         img: "IMG_20261219_151602.jpg",
         title: "Prof. Dr. Sedat Benek ile Sinema ve Anlatı Üzerine Söyleşi",
-        spot: "Akademik perspektifle sinema dili ve izleyici ilişkisi değerlendirildi.",
-        body: "Prof. Dr. Sedat Benek’in katılımıyla gerçekleşen oturumda bağımsız sinemanın olanakları ve güncel estetik yönelimler tartışıldı.",
+        spot: "Akademik perspektifle sinema dili, izleyici ilişkisi ve güncel estetik yönelimler kapsamlı biçimde değerlendirildi.",
+        body: "İnönü Üniversitesi İletişim Fakültesi bünyesinde düzenlenen oturumda Prof. Dr. Sedat Benek, çağdaş sinemada anlatı yapılarının dönüşümünü akademik ve pratik boyutlarıyla ele aldı. Konuşmada klasik dramaturjiden ayrışan modern kurgu tercihlerinin seyirci algısına etkisi tartışıldı.\n\nProf. Dr. Benek, görsel kültürün hızla değiştiği günümüzde kısa ve uzun metraj yapımların ortak bellekle kurduğu bağa dikkat çekti. Özellikle mekânın yalnızca arka plan değil, karakter kadar belirleyici bir anlatı unsuru olarak işlev görebileceği örnekler üzerinden aktarıldı.\n\nOturumun son bölümünde genç sinemacıların festival süreçlerine yaklaşımı, eleştirel okuma alışkanlığı ve özgün ses arayışı üzerine görüş alışverişinde bulunuldu. Katılımcılar, kuramsal çerçeve ile sahadaki üretimi buluşturan bu tür buluşmaların eğitim açısından değerini öne çıkardı.",
         caption: "Söyleşi oturumundan görünüm.",
-        source: "Güneş Haber Kampüs Masası"
+        source: "Güneş Haber Kampüs Masası",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "İletişim Fakültesi Sayfası"
       },
       {
         id: 3,
         cat: "Festival Programı",
-        date: "3 Aralık 2026",
+        date: "1 Aralık 2026",
         img: "IMG_20261219_151548.jpg",
         title: "Andreas Treske ile Belgesel Sinema ve Uluslararası Deneyimler",
-        spot: "Uluslararası festival ağları ve belgesel üretimi masaya yatırıldı.",
-        body: "Andreas Treske, farklı ülkelerde belgesel üretim pratiklerini ve ortak yapım süreçlerini katılımcılarla aktardı.",
+        spot: "Uluslararası festival ağları, ortak yapım süreçleri ve belgesel sinemanın etik sınırları masaya yatırıldı.",
+        body: "Festivalin dikkat çeken oturumlarından birinde Andreas Treske, belgesel sinemanın farklı coğrafyalardaki üretim pratiklerini ve uluslararası dolaşım mekanizmalarını katılımcılarla paylaştı. Etkinlikte gerçeklikle kurulan ilişkinin etik sorumlulukları ön plandaydı.\n\nTreske, bağımsız belgesellerin fon bulma, arşiv kullanımı ve kurgu aşamalarında karşılaştığı yapısal engelleri örneklerle açıkladı. Uluslararası festivallerin yalnızca gösterim alanı değil, yönetmenler arası dayanışma ve ağ kurma zemini sunduğunu ifade etti.\n\nÖğrencilerin yoğun ilgi gösterdiği söyleşide, yerel hikâyelerin evrensel bir dile nasıl taşınabileceği tartışıldı. Oturum, belgesel üretiminde sabır, araştırma derinliği ve çoksesliliğin önemini bir kez daha hatırlattı.",
         caption: "Andreas Treske söyleşisinden kare.",
-        source: "Festival Basın Notları"
+        source: "Festival Basın Notları",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "Festival ve Fakülte Duyuruları"
       },
       {
         id: 4,
         cat: "Festival Programı",
-        date: "3 Aralık 2026",
+        date: "2 Aralık 2026",
         img: "IMG_20261219_151612.jpg",
         title: "Michael Schauste Katılımıyla Alternatif Gösterim Alanları Konuşuldu",
-        spot: "Kamusal alan gösterimleri ve izleyiciye erişim modelleri incelendi.",
-        body: "Michael Schauste, alternatif gösterim mekânlarının kültürel yaşama katkısını örneklerle anlattı.",
+        spot: "Kamusal alan gösterimleri, bağımsız salon modelleri ve izleyiciye erişim stratejileri incelendi.",
+        body: "Festival programı kapsamında gerçekleştirilen sunumda Michael Schauste, ticari sinema salonlarının dışında gelişen alternatif gösterim mekânlarının kültürel yaşama katkılarını anlattı. Sunumda izleyici alışkanlıklarının değişimi ve erişilebilirlik başlıkları öne çıktı.\n\nSchauste, kampüs salonları, kültür merkezleri ve açık hava etkinliklerinin genç yönetmenler için ilk buluşma noktası olabileceğini vurguladı. Gösterim sonrası yapılan sohbetlerin filmin ömrünü uzattığı ve topluluk bağlarını güçlendirdiği belirtildi.\n\nKatılımcılar, yerel ölçekte sürdürülebilir film kulüpleri kurmanın imkânlarını değerlendirdi. Oturum, festivalin yalnızca yarışma seçkisinden ibaret olmadığını, kamusal tartışma alanları açtığını ortaya koydu.",
         caption: "Oturum ve sunum ekranından görüntü.",
-        source: "Festival Program Arşivi"
+        source: "Festival Program Arşivi",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "Program Arşivi Bağlantısı"
       },
       {
         id: 5,
         cat: "Ödül Töreni",
-        date: "5 Aralık 2026",
+        date: "3 Aralık 2026",
         img: "IMG_20261219_151622.jpg",
         title: "Kapanış ve Ödül Töreniyle Festival Sona Erdi",
-        spot: "Yarışma filmlerine ödülleri takdim edildi ve kapanış konuşmaları yapıldı.",
-        body: "Festivalin kapanış gecesinde dereceye giren yapımlar açıklandı; katılımcılar ve jüri üyeleri hatıra fotoğrafında buluştu.",
+        spot: "Yarışma filmlerine ödülleri takdim edildi, kapanış konuşmaları yapıldı ve festival ekibi sahnede buluştu.",
+        body: "İnönü Üniversitesi ev sahipliğinde düzenlenen kısa film festivali, yoğun katılımlı kapanış ve ödül töreniyle sona erdi. Program boyunca izleyiciyle buluşan yapımların ardından jüri değerlendirmeleri doğrultusunda ödüller sahiplerine verildi.\n\nTörende yapılan konuşmalarda öğrencilerin üretim azmi, festivalin düzenlenmesinde emeği geçen ekiplerin özverisi ve üniversite-kent kültür etkileşimi öne çıkarıldı. Ödül alan sinemacılar teşekkür konuşmalarında ekip çalışmasının belirleyici rolüne değindi.\n\nGecenin sonunda jüri üyeleri, konuklar ve festival ekibi sahnede hatıra fotoğrafında bir araya geldi. Etkinlik, yeni projeler için ilham veren bir kapanış tablosuyla noktalandı.",
         caption: "Kapanış ve ödül töreninden kare.",
-        source: "Güneş Haber Festival Ekibi"
+        source: "Güneş Haber Festival Ekibi",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Duyurular"
       }
     ];
 
@@ -392,6 +404,10 @@
       document.getElementById("mSpot").textContent = n.spot;
       document.getElementById("mBody").textContent = n.body;
       document.getElementById("mSource").textContent = n.source;
+      const linkWrap = document.getElementById("mLinkWrap");
+      linkWrap.innerHTML = n.link
+        ? `<strong>İlgili Bağlantı:</strong> <a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.linkLabel || n.link} ↗</a>`
+        : "";
       const img = document.getElementById("mImg");
       img.src = n.img;
       img.style.display = "block";
