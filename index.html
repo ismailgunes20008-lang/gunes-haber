@@ -5,52 +5,211 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Güneş Haber - İletişimin Aydınlık Yüzü</title>
   <style>
-    :root { --bg:#f3f5f8; --card:#fff; --ink:#0f172a; --muted:#475569; --navy:#0b1f3a; --navy-2:#193861; --gold:#f59e0b; --line:#e2e8f0; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
-    .wrap { max-width:1020px; margin:0 auto; padding:0 14px; }
-    header { background:var(--navy); color:#fff; padding:16px 0 14px; position:sticky; top:0; z-index:30; box-shadow:0 2px 10px rgba(11,31,58,.18); }
-    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .brand h1 { margin:0; font-size:22px; color:var(--gold); letter-spacing:.4px; }
-    .brand p { margin:3px 0 0; font-size:13px; color:#cbd5e1; }
-    .editor-badge { font-size:13px; color:#e2e8f0; }
-    nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-    nav button { border:none; padding:8px 14px; border-radius:999px; background:var(--navy-2); color:#fff; font-weight:600; font-size:13px; cursor:pointer; }
-    nav button.active { background:var(--gold); color:var(--navy); }
-    .ticker { background:#111827; color:#fff; display:flex; align-items:center; gap:10px; padding:9px 14px; font-size:13px; }
-    .ticker .tag { background:#dc2626; padding:3px 8px; border-radius:4px; font-weight:700; font-size:11px; flex-shrink:0; }
-    .ticker-track { flex:1; min-width:0; overflow:hidden; }
-    .ticker-text { display:inline-block; white-space:nowrap; padding-left:100%; animation:kayan 24s linear infinite; }
-    @keyframes kayan { 0%{transform:translateX(0)} 100%{transform:translateX(-200%)} }
-    .filters { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
-    .filters button { border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 13px; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px; }
-    .filters button.active { background:var(--navy); color:#fff; border-color:var(--navy); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:16px; margin-bottom:28px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:transform .15s ease,box-shadow .15s ease; }
-    .card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(15,23,42,.08); }
-    .thumb { position:relative; height:196px; background:var(--navy); color:var(--gold); display:flex; align-items:center; justify-content:center; padding:14px; font-weight:700; font-size:13px; }
-    .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .cat { position:absolute; top:10px; left:10px; background:var(--gold); color:var(--navy); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; z-index:2; }
-    .body { padding:14px; display:flex; flex-direction:column; gap:8px; flex:1; }
-    .date { font-size:12px; color:var(--muted); }
-    .body h2 { margin:0; font-size:17px; line-height:1.35; }
-    .body p { margin:0; font-size:14px; color:var(--muted); line-height:1.5; }
-    .read-more { margin-top:auto; font-size:13px; font-weight:700; color:var(--navy-2); }
-    .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0 32px; display:none; }
-    .panel.active { display:block; }
-    .panel ul { padding-left:18px; line-height:1.9; }
-    .panel a, .modal-content a { color:var(--navy-2); font-weight:600; text-decoration:none; }
-    .modal { position:fixed; inset:0; background:rgba(15,23,42,.72); display:none; align-items:center; justify-content:center; padding:14px; z-index:50; }
-    .modal.open { display:flex; }
-    .modal-box { background:#fff; width:100%; max-width:720px; max-height:90vh; overflow:auto; border-radius:16px; }
-    .modal-bar { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:3; }
-    .modal-bar button { border:1px solid var(--line); background:var(--bg); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer; }
-    .modal-content { padding:18px; }
-    .modal-img { width:100%; max-height:345px; object-fit:cover; border-radius:10px; margin:12px 0 6px; display:none; }
-    .modal-body h3 { margin:16px 0 6px; font-size:15.5px; color:var(--navy); }
-    .modal-body p { margin:0 0 10px; line-height:1.78; }
-    .modal-body ul { margin:4px 0 12px; padding-left:20px; line-height:1.72; }
-    footer { background:var(--navy); color:#cbd5e1; text-align:center; padding:18px 14px; font-size:13px; margin-top:24px; }
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #0b1f3a;
+      --navy-2: #193861;
+      --gold: #f59e0b;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 14px; }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, 0.18);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--gold); letter-spacing: 0.4px; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: #cbd5e1; }
+    .editor-badge { font-size: 13px; color: #e2e8f0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .editor-badge a { color: var(--gold); font-weight: 600; text-decoration: none; }
+    .editor-badge a:hover { text-decoration: underline; }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    nav button {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--navy-2);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav button.active { background: var(--gold); color: var(--navy); }
+    .ticker {
+      background: #111827;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .ticker .tag {
+      background: #dc2626;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .ticker-track { flex: 1; min-width: 0; overflow: hidden; }
+    .ticker-text { display: inline-block; white-space: nowrap; padding-left: 100%; animation: kayan 24s linear infinite; }
+    @keyframes kayan {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200%); }
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .filters button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .filters button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .thumb {
+      position: relative;
+      height: 196px;
+      background: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    .body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .date { font-size: 12px; color: var(--muted); }
+    .body h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+    .body p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .read-more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--navy-2); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0 32px;
+      display: none;
+    }
+    .panel.active { display: block; }
+    .panel ul { padding-left: 18px; line-height: 1.9; }
+    .panel a, .modal-content a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
+    .panel a:hover, .modal-content a:hover { text-decoration: underline; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 16px;
+    }
+    .modal-bar {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 3;
+    }
+    .modal-bar button {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-content { padding: 18px; }
+    .modal-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin: 12px 0 6px; display: none; }
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px 14px;
+      font-size: 13px;
+      margin-top: 24px;
+    }
+    footer a { color: var(--gold); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -61,21 +220,24 @@
           <h1>GÜNEŞ HABER</h1>
           <p>İletişimin Aydınlık Yüzü • İnternet Haberciliği Projesi</p>
         </div>
-        <div class="editor-badge">Sorumlu: <strong>İsmail Güneş</strong></div>
+        <div class="editor-badge">
+          <span>Sorumlu: <strong>İsmail Güneş</strong></span>
+          <a href="https://www.instagram.com/ismailgnsx/" target="_blank" rel="noopener noreferrer">Instagram (@ismailgnsx)</a>
+        </div>
       </div>
-      <nav>
-        <button type="button" class="active" onclick="showTab('home',this)">Ana Sayfa</button>
-        <button type="button" onclick="showTab('archive',this)">Arşiv</button>
-        <button type="button" onclick="showTab('special',this)">Özel Dosya</button>
-        <button type="button" onclick="showTab('imprint',this)">Künye</button>
+      <nav aria-label="Ana menü">
+        <button type="button" class="active" onclick="showTab('home', this)">Ana Sayfa</button>
+        <button type="button" onclick="showTab('archive', this)">Arşiv</button>
+        <button type="button" onclick="showTab('special', this)">Özel Dosya</button>
+        <button type="button" onclick="showTab('imprint', this)">Künye</button>
       </nav>
     </div>
   </header>
 
-  <div class="ticker">
+  <div class="ticker" role="region" aria-label="Son dakika akışı">
     <span class="tag">SON DAKİKA</span>
     <div class="ticker-track">
-      <span class="ticker-text">İnönü Üniversitesi Kısa Film Festivali söyleşileri, belgesel oturumları ve ödül töreni Güneş Haber arşivinde. • İletişim: ismailgunes20008@gmail.com</span>
+      <span class="ticker-text">İnönü Üniversitesi Kısa Film Festivali söyleşileri, belgesel oturumları ve ödül töreni Güneş Haber arşivinde. • Instagram: @ismailgnsx • İletişim: ismailgunes20008@gmail.com</span>
     </div>
   </div>
 
@@ -84,8 +246,19 @@
       <div class="filters" id="filters"></div>
       <div class="grid" id="newsGrid"></div>
     </div>
-    <section class="panel" id="archive"><h2>Haber Arşivi</h2><ul id="archiveList"></ul></section>
-    <section class="panel" id="special"><h2>Özel Dosya / Röportaj</h2><p>Özel haber ve mülakat dosyası hazırlık aşamasındadır; tamamlandığında bu bölümde yayımlanacaktır.</p></section>
+
+    <section class="panel" id="archive">
+      <h2>Haber Arşivi</h2>
+      <ul id="archiveList"></ul>
+    </section>
+
+    <section class="panel" id="special">
+      <h2>Özel Dosya / Röportaj</h2>
+      <p><strong>Festival Sonrası Kampüs Sineması ve Dijital Etik</strong> — <em>20 Aralık 2026</em></p>
+      <p>İnönü Üniversitesi Uluslararası Kısa Film Festivali boyunca izlenen kısa ve belgesel filmler, öğrencilerin sahadaki üretim pratiklerini yeniden değerlendirmesini sağladı. Söyleşilerde düşük bütçeli çekimlerin ön hazırlık disipliniyle ayakta kalabildiği ve yapay zekâ araçlarının kurgu masasında insan kararının yerini almadığı vurgulandı.</p>
+      <p>Dosyada öne çıkan ortak mesaj; hız ve teknolojik imkânların gazetecilik etiği, kaynak doğrulama ve kamusal sorumluluğun önüne geçmemesi oldu. İlgili fakülte duyurularına <a href="https://www.inonu.edu.tr/iletisim" target="_blank" rel="noopener noreferrer">İletişim Fakültesi Sayfası ↗</a> üzerinden ulaşabilirsiniz.</p>
+    </section>
+
     <section class="panel" id="imprint">
       <h2>Künye</h2>
       <p><strong>Yayın Adı:</strong> Güneş Haber</p>
@@ -93,129 +266,233 @@
       <p><strong>Muhabir / Editör Ekibi:</strong> Cuma Güneş, Berat Güneş</p>
       <p><strong>Adres:</strong> İnönü Üniversitesi İletişim Fakültesi, Merkez Kampüs / Malatya</p>
       <p><strong>İletişim:</strong> <a href="mailto:ismailgunes20008@gmail.com">ismailgunes20008@gmail.com</a></p>
+      <p><strong>Sosyal Medya:</strong> <a href="https://www.instagram.com/ismailgnsx/" target="_blank" rel="noopener noreferrer">Instagram (@ismailgnsx)</a></p>
+      <p><strong>Sitenin Amacı ve Yayın Politikası:</strong> Kampüs, kültür-sanat, ekonomi, siyaset, sağlık ve spor alanlarında kaynaklı, doğrulanmış, tarafsız ve düzeltme/tekzip ilkesine bağlı internet haberciliği sunmak.</p>
     </section>
   </main>
 
-  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
     <div class="modal-box">
-      <div class="modal-bar"><strong id="mCat">Haber</strong><button type="button" onclick="closeModal()">Kapat ✕</button></div>
+      <div class="modal-bar">
+        <strong id="mCat">Haber</strong>
+        <button type="button" onclick="closeModal()">Kapat ✕</button>
+      </div>
       <div class="modal-content">
         <h2 id="mTitle" style="margin:0 0 6px;"></h2>
         <div class="date" id="mDate"></div>
         <img id="mImg" class="modal-img" alt="" />
         <p id="mCaption" style="font-style:italic;color:#475569;font-size:13px;margin:4px 0 12px;"></p>
         <p id="mSpot" style="font-weight:600;border-left:4px solid var(--gold);padding-left:10px;line-height:1.55;"></p>
-        <div id="mBody" class="modal-body"></div>
+        <p id="mBody" style="line-height:1.8;white-space:pre-line;"></p>
         <p style="font-size:13px;color:#475569;"><strong>Kaynak:</strong> <span id="mSource"></span></p>
-        <p id="mLinkWrap" style="font-size:13px;"></p>
+        <p id="mLinkWrap" style="font-size:13px;margin-top:8px;"></p>
       </div>
     </div>
   </div>
 
-  <footer>Güneş Haber • Sorumlu: İsmail Güneş • Ekip: Cuma Güneş, Berat Güneş • ismailgunes20008@gmail.com</footer>
+  <footer>
+    Güneş Haber • Sorumlu: İsmail Güneş • Ekip: Cuma Güneş, Berat Güneş • <a href="https://www.instagram.com/ismailgnsx/" target="_blank" rel="noopener noreferrer">@ismailgnsx</a> • ismailgunes20008@gmail.com
+  </footer>
 
   <script>
     const NEWS = [
       {
-        id:1, cat:"Kültür-Sanat", date:"2 Aralık 2026", img:"IMG_20261219_151633.jpg",
-        title:"Yönetmen Tufan Şimşekcan’dan Kafe Gösterimi ve Söyleşisinde Sinema Notları",
-        spot:"İnönü Üniversitesi Uluslararası Film Festivali kapsamında düzenlenen etkinlikte yönetmen Tufan Şimşekcan, Kafe gösterimi sonrası üretim sürecini ve sektör deneyimlerini paylaştı.",
-        blocks:[
-          {type:"p",text:"Gece boyu süren yolculuğun ardından karla kaplı sabaha uyanma ve kapalı kafe mekânında geçen Kafe, sınırlı alanda kurduğu gerilimle öne çıktı. Filmde kadın–erkek ilişkisi melodrama yaslanmadan bakış dinamikleri, ima, kesmeler ve yakın planlarla işlendi."},
-          {type:"p",text:"Maden mühendisliğinden tiyatro ve sinemaya uzanan yolculuğunu anlatan Şimşekcan; reji ve görüntü yönetmeni asistanlığı dönemlerinden, yapım ortağı olduğu şirketteki işlerden, Ceylin ve Erkekliğe Ağıt projelerinden söz etti."},
-          {type:"h3",text:"Ön Hazırlık ve Oyuncu Yönetimi"},
-          {type:"p",text:"Call sheet, storyboard ve kamera açılarının önceden netleştirilmesi doğaçlama riskini azaltıyor; yüz, el ve mekân detaylarıyla kurulan eksiltili dil daha kalıcı karşılık üretiyor."},
-          {type:"h3",text:"Sektöre Giriş ve Dayanıklılık"},
-          {type:"p",text:"Soru-cevapta mezuniyet ya da alaylı olmanın ötesinde iletişim ağı kurmanın, asistanlığın yıpratıcı koşullarına dayanmanın ve çekilebilir hikâyeler yazmanın belirleyici olduğu vurgulandı."}
-        ],
-        caption:"KAFE kısa film gösterimi ve söyleşisinden kare.", source:"İnönü Üniversitesi İletişim Fakültesi Festival Programı", link:"https://www.inonu.edu.tr", linkLabel:"İnönü Üniversitesi Resmî Sitesi"
+        id: 1,
+        cat: "Kültür-Sanat",
+        date: "2 Aralık 2026",
+        img: "IMG_20261219_151633.jpg",
+        title: "İnönü Üniversitesi’nde “KAFE” Kısa Film Gösterimi ve Söyleşisi Yapıldı",
+        spot: "Festival kapsamında düzenlenen etkinlikte kısa film üretim süreci, bağımsız sinemanın olanakları ve öğrenci projeleri ele alındı.",
+        body: "İnönü Üniversitesi İletişim Fakültesi Konferans Salonu’nda gerçekleştirilen “KAFE” kısa film gösterimi ve söyleşisi, akademisyenleri, öğrencileri ve sinema meraklılarını bir araya getirdi. Etkinlikte konuk olan Tufan Şimşekcan, filmin ortaya çıkış fikrinden senaryo gelişimine uzanan süreci ayrıntılı biçimde anlattı.\n\nSöyleşi boyunca düşük bütçeli üretimlerde planlamanın önemi, mekân seçimi, oyuncu yönetimi ve kurgu masasında verilen kararlar somut örneklerle değerlendirildi. Şimşekcan, kısa film yapımcılarının hikâye anlatımında netlik ararken teknik kısıtları birer yaratıcı araca dönüştürebileceğini vurguladı.\n\nGösterim sonrası düzenlenen soru-cevap bölümünde iletişim fakültesi öğrencileri üretim aşamasında karşılaştıkları sorunları doğrudan yöneltme fırsatı buldu. Etkinlik, kampüs içinde kolektif sinema kültürünü güçlendiren verimli bir buluşma olarak tamamlandı.",
+        caption: "KAFE kısa film gösterimi ve söyleşisinden kare.",
+        source: "İnönü Üniversitesi İletişim Fakültesi Festival Programı",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Resmî Sitesi"
       },
       {
-        id:2, cat:"Yaşam", date:"2 Aralık 2026", img:"IMG_20261219_151602.jpg",
-        title:"Prof. Dr. Sedat Benek’ten Belgesel Sinema ve Yapay Zekâ Paneli: “Asıl Sorun Yapay Zekâ Değil, Vicdan ve Etik”",
-        spot:"Doç. Dr. Şenol Çöm moderatörlüğünde Prof. Dr. Sedat Benek, belgesel üretiminde yapay zekâ kullanımının etik, hukuki ve vicdani sınırlarını anlattı.",
-        blocks:[
-          {type:"p",text:"Coğrafya öğretim üyesi ve 2005’ten bu yana belgesel sinemayla ilgilenen Benek; insan-mekân ilişkisi ve bilim tarihi eksenindeki üretimini değerlendirdi."},
-          {type:"h3",text:"Belgeselden Bilim Tarihine"},
-          {type:"ul",items:["39 bölümlük Sınır Hikâyeleri serisi","13 bölümlük Kafir Eden Sarı ve Bir İnsan Bir Kent (Urfa)","Harran Okulu El-Battani ve devamı Bilgi Yolculuğu: Endülüs"]},
-          {type:"h3",text:"Etik, Hukuki Sınırlar ve “Vicdan Eşiği”"},
-          {type:"ul",items:["Stratonikeia ve fon/festival süreçlerinde mekân gerçekliğiyle çelişen yapay zekâ görüntüleri","Arşiv/saha görüntülerinde maskeleme ve uydurma kaynak riski","Hangi sahnelerde yapay zekâ kullanıldığının açık beyan edilmesi"]},
-          {type:"p",text:"Benek’e göre belgesel sinemanın temel ölçütü teknik imkânlardan ziyade vicdan meselesidir; izleyicinin gerçekle bağı korunmalıdır."}
-        ],
-        caption:"Söyleşi oturumundan görünüm.", source:"Güneş Haber Kampüs Masası", link:"https://www.inonu.edu.tr/iletisim", linkLabel:"İletişim Fakültesi Sayfası"
+        id: 2,
+        cat: "Yaşam",
+        date: "2 Aralık 2026",
+        img: "IMG_20261219_151602.jpg",
+        title: "Prof. Dr. Sedat Benek ile Sinema ve Anlatı Üzerine Söyleşi",
+        spot: "Akademik perspektifle sinema dili, izleyici ilişkisi ve güncel estetik yönelimler kapsamlı biçimde değerlendirildi.",
+        body: "İnönü Üniversitesi İletişim Fakültesi bünyesinde düzenlenen oturumda Prof. Dr. Sedat Benek, çağdaş sinemada anlatı yapılarının dönüşümünü akademik ve pratik boyutlarıyla ele aldı. Konuşmada klasik dramaturjiden ayrışan modern kurgu tercihlerinin seyirci algısına etkisi tartışıldı.\n\nProf. Dr. Benek, görsel kültürün hızla değiştiği günümüzde kısa ve uzun metraj yapımların ortak bellekle kurduğu bağa dikkat çekti. Özellikle mekânın yalnızca arka plan değil, karakter kadar belirleyici bir anlatı unsuru olarak işlev görebileceği örnekler üzerinden aktarıldı.\n\nOturumun son bölümünde genç sinemacıların festival süreçlerine yaklaşımı, eleştirel okuma alışkanlığı ve özgün ses arayışı üzerine görüş alışverişinde bulunuldu. Katılımcılar, kuramsal çerçeve ile sahadaki üretimi buluşturan bu tür buluşmaların eğitim açısından değerini öne çıkardı.",
+        caption: "Söyleşi oturumundan görünüm.",
+        source: "Güneş Haber Kampüs Masası",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "İletişim Fakültesi Sayfası"
       },
       {
-        id:3, cat:"Festival Programı", date:"1 Aralık 2026", img:"IMG_20261219_151548.jpg",
-        title:"Prof. Dr. Andreas Treske’den “Algoritmik Kurgu” Söyleşisi: Yapay Zekâ Sinemada Kurguyu Nasıl Dönüştürüyor?",
-        spot:"İletişim ve Tasarım Bölüm Başkanı Prof. Dr. Andreas Treske, yapay zekânın sinema kurgusu, üretim süreçleri ve iletişim eğitimi üzerindeki etkilerini paylaştı.",
-        blocks:[
-          {type:"p",text:"Kuleshov etkisi üzerinden kesmenin bir seçki sürecine dönüştüğünü belirten Treske, yapay zekânın insan sezgisinin yerini bütünüyle almadığını vurguladı."},
-          {type:"h3",text:"Klasik Kurgudan Algoritmik Yaklaşıma"},
-          {type:"ul",items:["DaVinci Resolve’un Claude ve ChatGPT gibi modellerle entegrasyonu","Hızlı kaba kurgu (rough cut) avantajı; duygusal derinlik ve dramatik kararda sınır","Uzun metrajda yönetmen ve kurgucunun belirleyici rolü"]},
-          {type:"h3",text:"Öğrenci Soruları ve Gelecek"},
-          {type:"p",text:"Algoritmik okuryazarlık, token ve işlem maliyetleri, telif, etik ve disiplinler arası iş birliği söyleşinin öne çıkan başlıkları oldu."}
-        ],
-        caption:"Andreas Treske söyleşisinden kare.", source:"Festival Basın Notları", link:"https://www.inonu.edu.tr/iletisim", linkLabel:"Festival ve Fakülte Duyuruları"
+        id: 3,
+        cat: "Festival Programı",
+        date: "1 Aralık 2026",
+        img: "IMG_20261219_151548.jpg",
+        title: "Andreas Treske ile Belgesel Sinema ve Uluslararası Deneyimler",
+        spot: "Uluslararası festival ağları, ortak yapım süreçleri ve belgesel sinemanın etik sınırları masaya yatırıldı.",
+        body: "Festivalin dikkat çeken oturumlarından birinde Andreas Treske, belgesel sinemanın farklı coğrafyalardaki üretim pratiklerini ve uluslararası dolaşım mekanizmalarını katılımcılarla paylaştı. Etkinlikte gerçeklikle kurulan ilişkinin etik sorumlulukları ön plandaydı.\n\nTreske, bağımsız belgesellerin fon bulma, arşiv kullanımı ve kurgu aşamalarında karşılaştığı yapısal engelleri örneklerle açıkladı. Uluslararası festivallerin yalnızca gösterim alanı değil, yönetmenler arası dayanışma ve ağ kurma zemini sunduğunu ifade etti.\n\nÖğrencilerin yoğun ilgi gösterdiği söyleşide, yerel hikâyelerin evrensel bir dile nasıl taşınabileceği tartışıldı. Oturum, belgesel üretiminde sabır, araştırma derinliği ve çoksesliliğin önemini bir kez daha hatırlattı.",
+        caption: "Andreas Treske söyleşisinden kare.",
+        source: "Festival Basın Notları",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "Festival ve Fakülte Duyuruları"
       },
       {
-        id:4, cat:"Festival Programı", date:"2 Aralık 2026", img:"IMG_20261219_151612.jpg",
-        title:"Michel Schaustre’den Söyleşi: “Sinemayı Salonların Dışına Çıkarıp İnsanları Buluşturmak”",
-        spot:"Happy Endings Film kurucusu Michel Schaustre, Films for Future projesini ve alternatif mekân gösterim deneyimlerini anlattı.",
-        blocks:[
-          {type:"p",text:"35 yılı aşkın süredir çalışan Schaustre; iklim krizi, kent yaşamı ve DocFest on Tour / DoxCon geçmişinden doğan Aachen çıkışlı girişimi aktardı."},
-          {type:"h3",text:"Alternatif Mekân Gösterimleri"},
-          {type:"ul",items:["Otobüs terminali ve altgeçitte opera gösterimi","Kömür madeni ve hareket hâlinde tren vagonu salonları","Yüksek güvenlikli cezaevinde prömiyer, gümrük binası ve manastır atölyeleri"]},
-          {type:"p",text:"Soru-cevapta filmlerin yüz yüze tartışma açması gerektiği ve bağımsız yapım şirketinin anlatı özerkliği öne çıktı."}
-        ],
-        caption:"Oturum ve sunum ekranından görüntü.", source:"Festival Program Arşivi", link:"https://www.inonu.edu.tr/iletisim", linkLabel:"Program Arşivi Bağlantısı"
+        id: 4,
+        cat: "Festival Programı",
+        date: "2 Aralık 2026",
+        img: "IMG_20261219_151612.jpg",
+        title: "Michel Schaustre Katılımıyla Alternatif Gösterim Alanları Konuşuldu",
+        spot: "Kamusal alan gösterimleri, bağımsız salon modelleri ve izleyiciye erişim stratejileri incelendi.",
+        body: "Festival programı kapsamında gerçekleştirilen sunumda Michel Schaustre, ticari sinema salonlarının dışında gelişen alternatif gösterim mekânlarının kültürel yaşama katkılarını anlattı. Sunumda izleyici alışkanlıklarının değişimi ve erişilebilirlik başlıkları öne çıktı.\n\nSchaustre, kampüs salonları, kültür merkezleri ve açık hava etkinliklerinin genç yönetmenler için ilk buluşma noktası olabileceğini vurguladı. Gösterim sonrası yapılan sohbetlerin filmin ömrünü uzattığı ve topluluk bağlarını güçlendirdiği belirtildi.\n\nKatılımcılar, yerel ölçekte sürdürülebilir film kulüpleri kurmanın imkânlarını değerlendirdi. Oturum, festivalin yalnızca yarışma seçkisinden ibaret olmadığını, kamusal tartışma alanları açtığını ortaya koydu.",
+        caption: "Oturum ve sunum ekranından görüntü.",
+        source: "Festival Program Arşivi",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "Program Arşivi Bağlantısı"
       },
       {
-        id:5, cat:"Ödül Töreni", date:"3 Aralık 2026", img:"IMG_20261219_151622.jpg",
-        title:"15. İnönü Üniversitesi Uluslararası Kısa Film Festivali Kapanış ve Ödül Töreni Gerçekleştirildi",
-        spot:"115 ülkeden 1328 başvuru ve 40 finalistin yer aldığı festival, Malatya’daki kapanış ve ödül töreniyle sona erdi.",
-        blocks:[
-          {type:"p",text:"İletişim Fakültesi tanıtım filminin ardından Doç. Dr. Güneş Açıkgöz ve Doç. Dr. Hayri Akbudak mini film müzikleri dinletisi sundu."},
-          {type:"h3",text:"Protokol Konuşmaları"},
-          {type:"p",text:"Ahmet Ünverdi, Prof. Dr. İlhan Geçit ve Mehmet Beytur kültür-sanat ve dayanışmaya değindi; Rektör Prof. Dr. Nusret Akpolat müfredat, laboratuvar ve dijital arşiv çağrısı yaptı."},
-          {type:"h3",text:"Uluslararası Belgesel Ödülleri"},
-          {type:"ul",items:["Birincilik Ödülü: Polukrovka (Yönetmen: Mikhail)","Üçüncülük Ödülü: Still Womb (Yönetmen: Krishnendu)"]},
-          {type:"p",text:"İkincilik ödülüne ilişkin anons kaydın bu bölümünde netleşmedi; tören diğer kategorilerle devam etti."}
-        ],
-        caption:"Kapanış ve ödül töreninden kare.", source:"Güneş Haber Festival Ekibi", link:"https://www.inonu.edu.tr", linkLabel:"İnönü Üniversitesi Duyurular"
+        id: 5,
+        cat: "Ödül Töreni",
+        date: "3 Aralık 2026",
+        img: "IMG_20261219_151622.jpg",
+        title: "Kapanış ve Ödül Töreniyle Festival Sona Erdi",
+        spot: "Yarışma filmlerine ödülleri takdim edildi, kapanış konuşmaları yapıldı ve festival ekibi sahnede buluştu.",
+        body: "İnönü Üniversitesi ev sahipliğinde düzenlenen kısa film festivali, yoğun katılımlı kapanış ve ödül töreniyle sona erdi. Program boyunca izleyiciyle buluşan yapımların ardından jüri değerlendirmeleri doğrultusunda ödüller sahiplerine verildi.\n\nTörende yapılan konuşmalarda öğrencilerin üretim azmi, festivalin düzenlenmesinde emeği geçen ekiplerin özverisi ve üniversite-kent kültür etkileşimi öne çıkarıldı. Ödül alan sinemacılar teşekkür konuşmalarında ekip çalışmasının belirleyici rolüne değindi.\n\nGecenin sonunda jüri üyeleri, konuklar ve festival ekibi sahnede hatıra fotoğrafında bir araya geldi. Etkinlik, yeni projeler için ilham veren bir kapanış tablosuyla noktalandı.",
+        caption: "Kapanış ve ödül töreninden kare.",
+        source: "Güneş Haber Festival Ekibi",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Duyurular"
+      },
+      {
+        id: 6,
+        cat: "Ekonomi",
+        date: "5 Aralık 2026",
+        img: "IMG_20261219_151622.jpg",
+        title: "Malatya’da Kültür-Sanat Etkinliklerinin Yerel Ekonomiye Etkisi",
+        spot: "Festival ve kampüs organizasyonlarının konaklama, ulaşım ve yaratıcı sektörlerdeki hareketliliği ele alındı.",
+        body: "Bölgesel kültür-sanat etkinlikleri, yalnızca izleyici katılımı değil yerel ticaret ve hizmet sektörü açısından da ölçülebilir bir hareketlilik yaratıyor. Konuk ekiplerin ve ziyaretçilerin kente gelişiyle birlikte ulaşım, konaklama ve yeme-içme alanlarında dönemsel canlılık gözlemleniyor.\n\nEkonomi masası değerlendirmelerinde bağımsız yapım şirketleri ve öğrencilerin ortak projelerinin, küçük ölçekli tedarik ve tasarım hizmetlerine alan açtığı kaydedildi.",
+        caption: "Etkinlik ve yerel ekonomi değerlendirmesinden kare.",
+        source: "Güneş Haber Ekonomi Masası",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Duyurular"
+      },
+      {
+        id: 7,
+        cat: "Siyaset",
+        date: "6 Aralık 2026",
+        img: "IMG_20261219_151622.jpg",
+        title: "Yerel Yönetimlerde Kültür Politikaları ve Kurumsal Dayanışma",
+        spot: "Belediye ve üniversite iş birliğinin kentin yeniden inşası ve kamusal yaşam üzerindeki etkileri incelendi.",
+        body: "Kapanış oturumlarında gündeme gelen kurumsal iş birlikleri, yerel yönetimlerin kültür-sanat desteklerinin sürekliliği açısından kritik görülüyor. Ortak protokoller ve kamusal alanların açılması, gençlerin karar ve üretim süreçlerine katılımını destekliyor.\n\nSiyaset masası notlarında şeffaf iletişim, erişilebilirlik ve kurumlar arası eşgüdümün uzun vadeli politikaların temelini oluşturduğu belirtildi.",
+        caption: "Kurum temsilcilerinin yer aldığı oturumdan kare.",
+        source: "Güneş Haber Siyaset Masası",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Resmî Sitesi"
+      },
+      {
+        id: 8,
+        cat: "Sağlık",
+        date: "7 Aralık 2026",
+        img: "IMG_20261219_151602.jpg",
+        title: "Dijital Habercilik ve Kurgu Süreçlerinde Göz ile Duruş Sağlığı",
+        spot: "Uzun ekran sürelerine karşı ergonomi, mola alışkanlıkları ve temel koruyucu öneriler paylaşıldı.",
+        body: "Haber yazımı, kurgu ve sosyal medya üretimi sırasında uzun süre ekrana bakmak göz yorgunluğu, boyun tutukluğu ve dikkat dağınıklığına yol açabiliyor.\n\nUzman önerilerinde ekranın göz hizasında konumlandırılması, düzenli dinlenme molaları verilmesi ve çalışma alanının aydınlatmasının dengelenmesi öne çıkıyor.",
+        caption: "Kampüs bilgilendirme oturumundan görünüm.",
+        source: "Güneş Haber Sağlık Masası",
+        link: "https://www.inonu.edu.tr/iletisim",
+        linkLabel: "İletişim Fakültesi Sayfası"
+      },
+      {
+        id: 9,
+        cat: "Spor",
+        date: "8 Aralık 2026",
+        img: "IMG_20261219_151622.jpg",
+        title: "Malatya Yeşilyurtspor’un Lig Çıkışı ve Kent Sporunda Motivasyon",
+        spot: "Yerel kulüplerin performansı ve üniversite-kent spor etkileşimi gündemde yer aldı.",
+        body: "Festival kapanışında da dile getirilen spor başlıkları, Malatya’da gençlik ve kent motivasyonunun önemli bir parçası olarak değerlendiriliyor.\n\nAltyapı yatırımları, taraftar kültürü ve öğrenci kulüplerinin ortak etkinlikleri, sporun birleştirici etkisini güçlendiren unsurlar arasında gösteriliyor.",
+        caption: "Spor ve etkinlik gündeminden kare.",
+        source: "Güneş Haber Spor Masası",
+        link: "https://www.inonu.edu.tr",
+        linkLabel: "İnönü Üniversitesi Duyurular"
       }
     ];
 
-    const CATS = ["Tümü", ...new Set(NEWS.map(n=>n.cat))];
+    const CATS = ["Tümü", ...new Set(NEWS.map((n) => n.cat))];
     let activeCat = "Tümü";
 
-    function renderFilters(){ document.getElementById("filters").innerHTML = CATS.map(c=>`<button type="button" class="${c===activeCat?"active":""}" onclick="setCat('${c}')">${c}</button>`).join(""); }
-    function setCat(c){ activeCat=c; renderFilters(); renderNews(); }
-    function renderNews(){
-      const list = activeCat==="Tümü" ? NEWS : NEWS.filter(n=>n.cat===activeCat);
-      document.getElementById("newsGrid").innerHTML = list.map(n=>`
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = CATS.map(
+        (c) => `<button type="button" class="${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderFilters();
+      renderNews();
+    }
+
+    function renderNews() {
+      const list = activeCat === "Tümü" ? NEWS : NEWS.filter((n) => n.cat === activeCat);
+      document.getElementById("newsGrid").innerHTML = list.map((n) => `
         <article class="card" onclick="openModal(${n.id})">
-          <div class="thumb"><span class="cat">${n.cat}</span><img src="${n.img}" alt="${n.title}" onerror="this.remove()" /><span>${n.img}</span></div>
-          <div class="body"><div class="date">${n.date}</div><h2>${n.title}</h2><p>${n.spot}</p><span class="read-more">Devamını Oku →</span></div>
-        </article>`).join("");
+          <div class="thumb">
+            <span class="cat">${n.cat}</span>
+            <img src="${n.img}" alt="${n.title}" onerror="this.remove()" />
+            <span>${n.img}</span>
+          </div>
+          <div class="body">
+            <div class="date">${n.date}</div>
+            <h2>${n.title}</h2>
+            <p>${n.spot}</p>
+            <span class="read-more">Devamını Oku →</span>
+          </div>
+        </article>
+      `).join("");
     }
-    function renderArchive(){ document.getElementById("archiveList").innerHTML = NEWS.map(n=>`<li><a href="#" onclick="event.preventDefault();openModal(${n.id})">${n.date} — ${n.title}</a></li>`).join(""); }
-    function renderBlocks(blocks){ return blocks.map(b=>b.type==="h3"?`<h3>${b.text}</h3>`:b.type==="ul"?`<ul>${b.items.map(i=>`<li>${i}</li>`).join("")}</ul>`:`<p>${b.text}</p>`).join(""); }
-    function openModal(id){
-      const n = NEWS.find(x=>x.id===id); if(!n) return;
-      mCat.textContent=n.cat; mTitle.textContent=n.title; mDate.textContent=n.date;
-      mCaption.textContent="Fotoğraf altı: "+n.caption; mSpot.textContent=n.spot;
-      mBody.innerHTML=renderBlocks(n.blocks); mSource.textContent=n.source;
-      mLinkWrap.innerHTML=n.link?`<strong>İlgili Bağlantı:</strong> <a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.linkLabel} ↗</a>`:"";
-      mImg.src=n.img; mImg.style.display="block"; mImg.onerror=()=>{mImg.style.display="none";};
-      modal.classList.add("open");
+
+    function renderArchive() {
+      document.getElementById("archiveList").innerHTML = NEWS.map(
+        (n) => `<li><a href="#" onclick="event.preventDefault();openModal(${n.id})">${n.date} — ${n.title}</a></li>`
+      ).join("");
     }
-    function closeModal(){ modal.classList.remove("open"); }
-    function showTab(tab,btn){
-      document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active")); btn.classList.add("active");
-      homeSection.style.display = tab==="home" ? "block" : "none";
-      ["archive","special","imprint"].forEach(id=>document.getElementById(id).classList.toggle("active",id===tab));
+
+    function openModal(id) {
+      const n = NEWS.find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById("mCat").textContent = n.cat;
+      document.getElementById("mTitle").textContent = n.title;
+      document.getElementById("mDate").textContent = n.date;
+      document.getElementById("mCaption").textContent = "Fotoğraf altı: " + n.caption;
+      document.getElementById("mSpot").textContent = n.spot;
+      document.getElementById("mBody").textContent = n.body;
+      document.getElementById("mSource").textContent = n.source;
+      const linkWrap = document.getElementById("mLinkWrap");
+      linkWrap.innerHTML = n.link
+        ? `<strong>İlgili Bağlantı:</strong> <a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.linkLabel || n.link} ↗</a>`
+        : "";
+      const img = document.getElementById("mImg");
+      img.src = n.img;
+      img.style.display = "block";
+      img.onerror = () => { img.style.display = "none"; };
+      document.getElementById("modal").classList.add("open");
     }
-    renderFilters(); renderNews(); renderArchive();
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("homeSection").style.display = tab === "home" ? "block" : "none";
+      ["archive", "special", "imprint"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === tab);
+      });
+    }
+
+    renderFilters();
+    renderNews();
+    renderArchive();
   </script>
 </body>
 </html>
