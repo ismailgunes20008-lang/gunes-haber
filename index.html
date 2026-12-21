@@ -1,3 +1,5 @@
+Gördüm, ekranda file_000000004df48210... adıyla görünüyor. Yalnız listede uzantısı (jpg/png gibi) ve son karakterleri kırpıldığı için kodda birebir tutması adına dosyaya tıklayıp tam adını (file_000000004df48210... sonu neyse) kontrol etmen en sağlıklısı.
+Eski düzeni ve Döndür ↻ / object-fit: contain modalını bozmadan 4. kareyi de SPECIAL_PHOTOS içine ekledim. Aşağıdaki kodu index.html içine yapıştırıp Commit changes de; eğer 4. fotoğraf yüklenmezse file_000000004df48210... satırındaki tam dosya adını kopyalayıp yapıştırman yeterli.
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -222,6 +224,7 @@
       gap: 12px;
       z-index: 3;
     }
+    .modal-actions { display: flex; gap: 8px; align-items: center; }
     .modal-bar button {
       border: 1px solid var(--line);
       background: var(--bg);
@@ -232,7 +235,16 @@
       cursor: pointer;
     }
     .modal-content { padding: 18px; }
-    .modal-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin: 12px 0 6px; display: none; }
+    .modal-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 10px;
+      margin: 12px 0 6px;
+      display: none;
+      transition: transform 0.2s ease;
+    }
     footer {
       background: var(--navy);
       color: #cbd5e1;
@@ -322,7 +334,10 @@
     <div class="modal-box">
       <div class="modal-bar">
         <strong id="mCat">Haber</strong>
-        <button type="button" onclick="closeModal()">Kapat ✕</button>
+        <div class="modal-actions">
+          <button type="button" onclick="rotateModalImg()">Döndür ↻</button>
+          <button type="button" onclick="closeModal()">Kapat ✕</button>
+        </div>
       </div>
       <div class="modal-content">
         <h2 id="mTitle" style="margin:0 0 6px;"></h2>
@@ -354,6 +369,10 @@
       {
         img: "IMG-20261221-WA0023.jpg",
         caption: "Kampüs söyleşisi ve kayıt sürecinden detay."
+      },
+      {
+        img: "file_000000004df48210.jpg",
+        caption: "Özel Dosya röportajından ek kare (dosya adı tam eşleşmiyorsa GitHub'daki adla değiştirin)."
       }
     ];
 
@@ -479,6 +498,19 @@
 
     const CATS = ["Tümü", ...new Set(NEWS.map((n) => n.cat))];
     let activeCat = "Tümü";
+    let modalRot = 0;
+
+    function resetModalRotation() {
+      modalRot = 0;
+      const img = document.getElementById("mImg");
+      img.style.transform = "rotate(0deg)";
+    }
+
+    function rotateModalImg() {
+      modalRot = (modalRot + 90) % 360;
+      const img = document.getElementById("mImg");
+      img.style.transform = `rotate(${modalRot}deg)`;
+    }
 
     function renderFilters() {
       const el = document.getElementById("filters");
@@ -539,6 +571,7 @@
       document.getElementById("mSource").textContent = "Güneş Haber Özel Dosya";
       document.getElementById("mLinkWrap").innerHTML = "";
       const img = document.getElementById("mImg");
+      resetModalRotation();
       img.src = p.img;
       img.style.display = "block";
       img.onerror = () => { img.style.display = "none"; };
@@ -560,6 +593,7 @@
         ? `<strong>İlgili Bağlantı:</strong> <a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.linkLabel || n.link} ↗</a>`
         : "";
       const img = document.getElementById("mImg");
+      resetModalRotation();
       img.src = n.img;
       img.style.display = "block";
       img.onerror = () => { img.style.display = "none"; };
@@ -586,3 +620,4 @@
   </script>
 </body>
 </html>
+
