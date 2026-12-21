@@ -158,6 +158,39 @@
     .panel ul { padding-left: 18px; line-height: 1.9; }
     .panel a, .modal-content a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
     .panel a:hover, .modal-content a:hover { text-decoration: underline; }
+    .special-spot {
+      font-weight: 600;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      line-height: 1.6;
+      margin: 12px 0 16px;
+    }
+    .special-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .special-gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .special-gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .special-gallery figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
     .modal {
       position: fixed;
       inset: 0;
@@ -254,9 +287,23 @@
 
     <section class="panel" id="special">
       <h2>Özel Dosya / Röportaj</h2>
-      <p><strong>Festival Sonrası Kampüs Sineması ve Dijital Etik</strong> — <em>20 Aralık 2026</em></p>
-      <p>İnönü Üniversitesi Uluslararası Kısa Film Festivali boyunca izlenen kısa ve belgesel filmler, öğrencilerin sahadaki üretim pratiklerini yeniden değerlendirmesini sağladı. Söyleşilerde düşük bütçeli çekimlerin ön hazırlık disipliniyle ayakta kalabildiği ve yapay zekâ araçlarının kurgu masasında insan kararının yerini almadığı vurgulandı.</p>
-      <p>Dosyada öne çıkan ortak mesaj; hız ve teknolojik imkânların gazetecilik etiği, kaynak doğrulama ve kamusal sorumluluğun önüne geçmemesi oldu. İlgili fakülte duyurularına <a href="https://www.inonu.edu.tr/iletisim" target="_blank" rel="noopener noreferrer">İletişim Fakültesi Sayfası ↗</a> üzerinden ulaşabilirsiniz.</p>
+      <h3>Yapay Zekâ Destekli Taşkın Erken Uyarı Sistemlerinde Asıl Darboğaz Veri ve Hazırlık</h3>
+      <div class="date">21 Aralık 2026 • Söyleşi: İsmail Güneş</div>
+      <p class="special-spot">Dr. Öğr. Üyesi Mehmet Bülent Ercan, bulut hesaplama ve hidrolojik modellerle kurulan taşkın erken uyarı sistemlerinin olasılık ürettiğini, Türkiye’de başarının veri erişimi ve toplumsal hazırlığa bağlı olduğunu vurguladı.</p>
+
+      <div class="special-gallery" id="specialGallery"></div>
+
+      <p style="line-height:1.8;">İnönü Üniversitesi İletişim Fakültesi Gazetecilik Bölümü öğrencisi İsmail Güneş’in sorularını yanıtlayan Dr. Öğr. Üyesi Mehmet Bülent Ercan, yapay zekâ destekli taşkın erken uyarı sistemlerinin çalışma mantığını ve Türkiye’deki uygulama koşullarını değerlendirdi. ABD’de yüksek lisans ve doktorasını tamamladığını, aynı alanda yedi yıl mühendislik yaptığını aktaran Ercan; bulut hesaplama yöntemleri ve yapay zekâ modellerini gerçek zamanlı kontrollerle taşkın önleme çalışmalarında kullandıklarını söyledi.</p>
+
+      <p style="line-height:1.8;">Taşkını, suyun doğal yatağından çıkarak normalde kuru alanlara taşması olarak tanımlayan Ercan’a göre en belirleyici etken şiddetli ve yoğun yağış. Bunun yanında arazi ve toprak kullanımının değişmesi, kentleşmeyle artan geçirimsiz yüzeyler, yeşil alanların kaybı, erozyon ve ani sıcaklık artışıyla karların hızlı erimesi de taşkın riskini büyütüyor.</p>
+
+      <p style="line-height:1.8;">Yapay zekâ modellerinin taşkın tahmininde tek başına değil, hidrolojik modellerle birlikte çalıştığını belirten Ercan; yağış verilerinin coğrafi özellikler, hava durumu, toprak ve kar koşulları ile havzanın fiziksel yapısıyla beslendiğini kaydetti. Model çıktılarının kesinlikten ziyade olasılık ve risk düzeyi sunduğunu ifade eden Ercan, örneğin bir saat sonraki yağış veya taşkın ihtimalinin yüzde cinsinden raporlanabildiğini dile getirdi.</p>
+
+      <p style="line-height:1.8;">Erken uyarı sistemlerinin dakikalardan günlere uzanan ufuklarda çalışabildiğini anlatan Ercan, bu bilginin yalnızca meteorolojik bir öngörü olarak kalmaması gerektiğini vurguladı. Kritik altyapıların korunması, riskli bölgelerden tahliye planları, yol kapatmaları ve acil yardım hazırlıklarının önceden kurgulanması gerektiğini belirten Ercan; vatandaşların da uyarı anında güvenli bölgelere yönelme ve temel eşyalarını alma konusunda bilinçli olması gerektiğini söyledi.</p>
+
+      <p style="line-height:1.8;">Türkiye’de bu sistemlerin yaygınlaşmasındaki en temel darboğazın veriye erişim ve veri kalitesi olduğunu söyleyen Ercan; kurumlar arası iletişimin güçlendirilmesi, verilerin standartlaştırılması ve gerçek zamanlı akışın sağlanması gerektiğini ifade etti. Hesaplama gücü ve yapay zekâ kapasitesindeki artışla gelecekte daha karmaşık simülasyonların kurulabileceğini öngören Ercan, “Teknoloji tek başına yetmiyor; halkın ve karar vericilerin uyarı sistemlerine önceden alıştırılması gerekiyor” değerlendirmesinde bulundu.</p>
+
+      <p style="font-size:13px;color:#475569;"><strong>Kaynak:</strong> Güneş Haber Özel Dosya / Dr. Öğr. Üyesi Mehmet Bülent Ercan ile söyleşi • <a href="https://www.inonu.edu.tr/iletisim" target="_blank" rel="noopener noreferrer">İnönü Üniversitesi İletişim Fakültesi ↗</a></p>
     </section>
 
     <section class="panel" id="imprint">
@@ -295,6 +342,21 @@
   </footer>
 
   <script>
+    const SPECIAL_PHOTOS = [
+      {
+        img: "IMG-20261221-WA0021.jpg",
+        caption: "Dr. Öğr. Üyesi Mehmet Bülent Ercan ile taşkın erken uyarı söyleşisinden kare."
+      },
+      {
+        img: "IMG-20261221-WA0022.jpg",
+        caption: "Hidrolojik modelleme ve veri akışı değerlendirmesinden görünüm."
+      },
+      {
+        img: "IMG-20261221-WA0023.jpg",
+        caption: "Kampüs söyleşisi ve kayıt sürecinden detay."
+      }
+    ];
+
     const NEWS = [
       {
         id: 1,
@@ -456,6 +518,33 @@
       ).join("");
     }
 
+    function renderSpecialGallery() {
+      document.getElementById("specialGallery").innerHTML = SPECIAL_PHOTOS.map((p, idx) => `
+        <figure onclick="openPhotoModal(${idx})">
+          <img src="${p.img}" alt="${p.caption}" onerror="this.style.display='none'" />
+          <figcaption>${p.caption}</figcaption>
+        </figure>
+      `).join("");
+    }
+
+    function openPhotoModal(idx) {
+      const p = SPECIAL_PHOTOS[idx];
+      if (!p) return;
+      document.getElementById("mCat").textContent = "Özel Dosya Fotoğrafı";
+      document.getElementById("mTitle").textContent = "Yapay Zekâ Destekli Taşkın Erken Uyarı Sistemleri";
+      document.getElementById("mDate").textContent = "21 Aralık 2026";
+      document.getElementById("mCaption").textContent = "Fotoğraf altı: " + p.caption;
+      document.getElementById("mSpot").textContent = "";
+      document.getElementById("mBody").textContent = "";
+      document.getElementById("mSource").textContent = "Güneş Haber Özel Dosya";
+      document.getElementById("mLinkWrap").innerHTML = "";
+      const img = document.getElementById("mImg");
+      img.src = p.img;
+      img.style.display = "block";
+      img.onerror = () => { img.style.display = "none"; };
+      document.getElementById("modal").classList.add("open");
+    }
+
     function openModal(id) {
       const n = NEWS.find((x) => x.id === id);
       if (!n) return;
@@ -493,6 +582,7 @@
     renderFilters();
     renderNews();
     renderArchive();
+    renderSpecialGallery();
   </script>
 </body>
 </html>
